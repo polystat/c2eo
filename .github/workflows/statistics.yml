@@ -20,7 +20,7 @@ jobs:
       - uses: ./.github/actions/llvm
 
       - name: Download gcc-c-torture
-        uses: robinraju/release-downloader@v1.11
+        uses: robinraju/release-downloader@v1.13
         with:
           repository: "polystat/c2eo"
           tag: "0.1.16"
