@@ -173,6 +173,6 @@ jobs:
           name: testcuite
           path: bin/testcuite/
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           files: ./bin/main/codecov.txt,./bin/testcuite/codecov.txt
