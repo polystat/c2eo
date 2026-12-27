@@ -18,13 +18,13 @@ concurrency:
 
 jobs:
   pdd:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       # - uses: g4s8/pdd-action@master
 
   cpplint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
 
@@ -35,7 +35,7 @@ jobs:
         run: cpplint --filter=-runtime/references,-runtime/string,-build/c++11 src/transpiler/**
 
   clang-format:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
 
@@ -48,7 +48,7 @@ jobs:
 
   clang-tidy:
     needs: [cpplint, clang-format]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       - uses: ./.github/actions/llvm
@@ -61,7 +61,7 @@ jobs:
 
   gcc-c-torture:
     needs: [cpplint, clang-format]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       - uses: ./.github/actions/llvm
@@ -84,7 +84,7 @@ jobs:
 
   c-testcuite:
     needs: [cpplint, clang-format]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       - uses: ./.github/actions/llvm
@@ -118,7 +118,7 @@ jobs:
 
   test_main:
     needs: [cpplint, clang-format]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       - uses: ./.github/actions/llvm
@@ -142,7 +142,7 @@ jobs:
 
   unit-tests:
     needs: [cpplint, clang-format]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
       - uses: ./.github/actions/llvm
@@ -155,7 +155,7 @@ jobs:
 
   codecov:
     needs: [clang-tidy, gcc-c-torture, c-testcuite, test_main, unit-tests]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332  # v4
 
